@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Git 配置助手 | 个人开发面板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9eef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .header {
+            background: #24292f;
+            padding: 1.8rem 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header h1::before {
+            content: "🛠️";
+            font-size: 1.8rem;
+        }
+
+        .header p {
+            margin-top: 0.5rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .code-block {
+            background: #1e1e2f;
+            color: #f8f8f2;
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            font-family: 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 6px 12px -8px rgba(0,0,0,0.3);
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .info-row {
+            background: #f0f2f5;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-left: 4px solid #2c974b;
+        }
+
+        .info-icon {
+            font-size: 1.4rem;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text strong {
+            color: #1f2328;
+        }
+
+        .btn-copy {
+            background: #2c974b;
+            border: none;
+            color: white;
+            font-weight: 500;
+            padding: 0.3rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s linear;
+            font-family: inherit;
+        }
+
+        .btn-copy:hover {
+            background: #22863a;
+            transform: scale(0.97);
+        }
+
+        footer {
+            background: #f8f9fc;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #57606a;
+            border-top: 1px solid #e1e4e8;
+        }
+
+        .tip {
+            background: #fff1e0;
+            border-radius: 0.75rem;
+            padding: 0.8rem 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            border: 1px solid #ffd9b5;
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 1rem; }
+            .content { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>Git 快速配置</h1>
+        <p>设置你的身份标识 · 让提交记录清晰可溯</p>
+    </div>
+    <div class="content">
+        <div class="info-row">
+            <div class="info-icon">📌</div>
+            <div class="info-text">
+                <strong>为什么需要用户名和邮箱？</strong><br>
+                每次提交都会记录作者信息，方便团队协作与代码追溯。
+            </div>
+        </div>
+
+        <div style="font-weight: 500; margin: 0.5rem 0 0 0;">⚡ 全局配置命令</div>
+        <div class="code-block">
+            <pre>git config --global user.name "你的姓名"<br>git config --global user.email "your@email.com"</pre>
+        </div>
+
+        <div class="info-row" style="border-left-color: #0366d6;">
+            <div class="info-icon">📋</div>
+            <div class="info-text">
+                <strong>示例 (中文名 + 邮箱)</strong><br>
+                <code style="background:#eef2f5; padding:2px 6px; border-radius:12px;">git config --global user.name "李小明"</code><br>
+                <code style="background:#eef2f5; padding:2px 6px; border-radius:12px;">git config --global user.name "xiaoming.li@example.com"</code>
+                <button class="btn-copy" onclick="copyExample()">复制示例</button>
+            </div>
+        </div>
+
+        <div class="tip">
+            💡 小贴士：<br>
+            • 加上 <code>--global</code> 表示全局生效（推荐）。<br>
+            • 若只针对某个仓库，去掉 <code>--global</code> 并在仓库内执行。<br>
+            • 检查当前配置：<code>git config --global --list</code>
+        </div>
+    </div>
+    <footer>
+        🧩 Git 版本控制 · 一键配置身份
+    </footer>
+</div>
+
+<script>
+    function copyExample() {
+        const exampleCmd = `git config --global user.name "李小明"\ngit config --global user.email "xiaoming.li@example.com"`;
+        navigator.clipboard.writeText(exampleCmd).then(() => {
+            const btn = document.querySelector('.btn-copy');
+            const originalText = btn.innerText;
+            btn.innerText = '✅ 已复制';
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 1800);
+        }).catch(() => {
+            alert("手动复制一下吧 :)\n" + exampleCmd);
+        });
+    }
+</script>
+</body>
+</html>
